@@ -16,6 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - run: brew tap rustls/ci --custom-remote .
+      - run: brew trust --formula rustls/ci/curl
       - run: brew audit --online --strict rustls/ci/curl
 
   test:
