@@ -37,13 +37,16 @@ class Curl < Formula
   uses_from_macos "zlib"
 
   def install
-    tag_name = "curl-#{version.to_s.tr(".", "_")}"
+    version = version.to_s.tr(".", "_")
+    tag_name = "curl-#{version}"
     if build.stable? && stable.mirrors.grep(/github\.com/).first.exclude?(tag_name)
       odie "Tag name #{tag_name} is not found in the GitHub mirror URL! " \
            "Please make sure the URL is correct."
     end
 
     system "./buildconf" if build.head?
+
+    ca_bundle = Formula["ca-certificates"].pkgetc/"cert.pem"
 
     args = %W[
       --disable-debug
@@ -54,7 +57,7 @@ class Curl < Formula
       --prefix=#{prefix}
       --with-rustls
       --without-openssl
-      --with-ca-bundle=#{Formula["ca-certificates"].pkgetc/"cert.pem"}
+      --with-ca-bundle=#{ca_bundle}
       --without-ca-path
       --with-default-ssl-backend=rustls
       --with-libidn2
